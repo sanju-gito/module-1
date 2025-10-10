@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #f2f2f2;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+nav {
+    background-color: #333333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    margin: 0 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    margin: 0 5px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #555;
+}
+
+main {
+    padding: 30px 20px;
+}
+
+.content-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.content-box {
+    background-color: #4cb050;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex: 0 1 calc(50% - 10px);
+    min-width: 250px;
+    border-radius: 4px;
+}
+
+footer {
+    background-color: #f2f2f2;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+footer p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        margin: 0 5px;
+    }
+    
+    nav a {
+        margin: 2px 0;
+        padding: 10px 20px;
+    }
+    
+    .content-container {
+        max-width: 90%;
+    }
+    
+    .content-box {
+        flex: 1 1 100%;
+        min-width: 200px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    header h1 {
+        font-size: 24px;
+    }
+    
+    .content-box {
+        padding: 30px 15px;
+        font-size: 14px;
+    }
+    
+    main {
+        padding: 20px 10px;
+    }
+}

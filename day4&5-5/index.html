@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Investo Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">Investo</div>
+    <nav>
+      <ul>
+        <li>Dashboard</li>
+        <li>Inventory</li>
+        <li>Tracking</li>
+        <li>Orders</li>
+        <li>Report Analytics</li>
+        <li>User Authentication</li>
+        <li>Setting</li>
+      </ul>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div class="breadcrumb">Home &gt; Order</div>
+      <div class="user-info">
+        <div class="profile-dropdown">
+          <span class="shop-name" onclick="toggleDropdown()">
+            Bravaa shop
+            <span class="dropdown-arrow">▼</span>
+          </span>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-item" onclick="signIn()">
+              <span class="dropdown-icon">👤</span>
+              Sign In
+            </div>
+            <div class="dropdown-item" onclick="signOut()">
+              <span class="dropdown-icon">🚪</span>
+              Sign Out
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" onclick="profile()">
+              <span class="dropdown-icon">⚙️</span>
+              Profile Settings
+            </div>
+            <div class="dropdown-item" onclick="switchShop()">
+              <span class="dropdown-icon">🔄</span>
+              Switch Shop
+            </div>
+          </div>
+        </div>
+        <img src="https://ui-avatars.com/api/?name=Bravaa+Shop&size=28&background=377dff&color=ffffff&rounded=true" alt="Profile" class="avatar">
+      </div>
+    </header>
+    <section class="orders-header">
+      <h2>Order Summary</h2>
+      <button class="add-product">+ Add Product</button>
+    </section>
+    <section class="summary-cards">
+      <div class="card total-order">
+        <div>Total Order</div>
+        <strong>Total 560</strong>
+        <small>Last week</small>
+      </div>
+      <div class="card completed-order">
+        <div>Completed Order</div>
+        <strong>Total 430</strong>
+        <small>Last week</small>
+      </div>
+      <div class="card process-order">
+        <div>In Process Order</div>
+        <strong>Total 160</strong>
+        <small>Last week</small>
+      </div>
+    </section>
+    <section class="order-items">
+      <div class="actions">
+        <input type="search" placeholder="Search" />
+        <button>Filter</button>
+        <button>Date</button>
+        <button class="export">Export</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customers</th>
+            <th>Tracking Id</th>
+            <th>Order Date</th>
+            <th>Quantity</th>
+            <th>Location</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#1002</td><td>Arlene McCoy</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>20</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status completed">Completed</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Floyd Miles</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>24</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status in-process">In Process</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Ralph Edwards</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>19</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status pending">Pending</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Brooklyn Simmons</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>18</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status completed">Completed</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Dianne Russell</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>17</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status in-process">In Process</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Devon Lane</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>15</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status pending">Pending</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Courtney Henry</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>15</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status in-process">In Process</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Esther Howard</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>15</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status pending">Pending</span></td><td>...</td>
+          </tr>
+          <tr>
+            <td>#1002</td><td>Jenny Wilson</td><td>#TS121321</td><td>Today - 4:20 pm</td><td>15</td><td>Sylhed, Bondor</td><td>$500.00</td><td><span class="status in-process">In Process</span></td><td>...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdownMenu');
+      const arrow = document.querySelector('.dropdown-arrow');
+      dropdown.classList.toggle('show');
+      
+      // Rotate arrow when dropdown is open
+      if (dropdown.classList.contains('show')) {
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function signIn() {
+      alert('Sign In clicked!');
+      toggleDropdown(); // Close dropdown after action
+    }
+
+    function signOut() {
+      alert('Sign Out clicked!');
+      toggleDropdown(); // Close dropdown after action
+    }
+
+    function profile() {
+      alert('Profile Settings clicked!');
+      toggleDropdown();
+    }
+
+    function switchShop() {
+      alert('Switch Shop clicked!');
+      toggleDropdown();
+    }
+
+    // Close dropdown when clicking outside
+    window.onclick = function(event) {
+      if (!event.target.matches('.shop-name') && !event.target.matches('.dropdown-arrow')) {
+        const dropdown = document.getElementById('dropdownMenu');
+        const arrow = document.querySelector('.dropdown-arrow');
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+          arrow.style.transform = 'rotate(0deg)';
+        }
+      }
+    }
+  </script>
+</body>
+</html>
