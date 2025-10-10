@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Selectors Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CSS Selectors Practice</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Universal Selector Example</h2>
+      <p>This paragraph is styled using the universal selector (*) which applies to all elements.</p>
+    </section>
+
+    <section>
+      <h2>Type Selector Example</h2>
+      <h3>Headings and Paragraphs</h3>
+      <p>This is an example of a paragraph styled by the type selector.</p>
+    </section>
+
+    <section class="highlight">
+      <h2>Class Selector Example</h2>
+      <p>This section is styled using a class selector named .highlight.</p>
+    </section>
+
+    <section id="unique">
+      <h2>ID Selector Example</h2>
+      <p>This section is styled using an ID selector named #unique.</p>
+    </section>
+
+    <section>
+      <h2>Attribute Selector Example</h2>
+      <label>Type your name:</label><br>
+      <input type="text" placeholder="Your Name">
+    </section>
+
+    <section>
+      <h2>Descendant Selector Example</h2>
+      <div>
+        <p>This paragraph is inside a div and styled by a descendant selector (div p).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Child Selector Example</h2>
+      <ul>
+        <li>First child item styled using child selector (ul > li).</li>
+        <li>Another child item in the list.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Adjacent Sibling Selector Example</h2>
+      <h3>This is a heading</h3>
+      <p>This paragraph is styled as an adjacent sibling to the above heading (h2 + p).</p>
+    </section>
+
+    <section>
+      <h2>General Sibling Selector Example</h2>
+      <h3>Another heading</h3>
+      <p>This paragraph is styled as a general sibling to the above heading (h2 ~ p).</p>
+      <p>Another sibling paragraph styled the same way.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 CSS Selectors Practice</p>
+  </footer>
+</body>
+</html>

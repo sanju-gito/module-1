@@ -1,0 +1,143 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #e8e8e8;
+    padding: 20px;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: normal;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Navigation Bar - Responsive Flexbox */
+.nav-bar {
+    background-color: #4a4a4a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-right: 1px solid #666;
+    transition: background-color 0.3s ease;
+}
+
+.nav-bar a:last-child {
+    border-right: none;
+}
+
+.nav-bar a:hover {
+    background-color: #666;
+}
+
+/* Main Content Section */
+.main-content {
+    margin: 30px 0;
+}
+
+/* Flexible Grid Layout using Flexbox */
+.content-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.content-box {
+    background-color: #5cb85c;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 14px;
+    width: 200px;
+    border-radius: 3px;
+    flex: 0 0 auto;
+}
+
+/* Footer Section */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* Responsive Design with Media Queries */
+@media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+    }
+    
+    .nav-bar a {
+        border-right: none;
+        border-bottom: 1px solid #666;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-bar a:last-child {
+        border-bottom: none;
+    }
+    
+    .content-box {
+        width: calc(50% - 7.5px);
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .content-box {
+        width: 100%;
+    }
+    
+    .content-grid {
+        gap: 10px;
+    }
+}
+
+/* Additional Flexbox utilities for future use */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}

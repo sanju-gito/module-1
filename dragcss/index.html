@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draggable Divs Exercise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+    <header class="header">
+        <h1>Draggable Exercises</h1>
+    </header>
+
+    
+
+    <main class="main-content">
+        
+
+        <section>
+            <div class="container-label">Relative Positioned Container</div>
+            <div class="relative-container" id="relativeContainer">
+                <div class="draggable-box-relative" id="dragBoxRelative">
+                    Drag Me Within Box
+                </div>
+                
+                <div class="warning-zone" id="warningZone"></div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="draggable-box-fixed" id="dragBoxFixed">
+        Drag Me Within Window
+    </div>
+
+    
+    <footer class="footer">
+        © 2024 Draggable Divs Exercise
+    </footer>
+
+    <script>
+        
+        function rectanglesOverlap(rect1, rect2) {
+            return !(rect1.right < rect2.left || 
+                     rect2.right < rect1.left || 
+                     rect1.bottom < rect2.top || 
+                     rect2.bottom < rect1.top);
+        }
+
+        
+        function getPositionOutsideRect(elementRect, obstacleRect, newX, newY) {
+            const elementWidth = elementRect.width;
+            const elementHeight = elementRect.height;
+            
+            
+            const distances = [
+                { side: 'top', x: newX, y: obstacleRect.top - elementHeight, distance: Math.abs(newY - (obstacleRect.top - elementHeight)) },
+                { side: 'bottom', x: newX, y: obstacleRect.bottom, distance: Math.abs(newY - obstacleRect.bottom) },
+                { side: 'left', x: obstacleRect.left - elementWidth, y: newY, distance: Math.abs(newX - (obstacleRect.left - elementWidth)) },
+                { side: 'right', x: obstacleRect.right, y: newY, distance: Math.abs(newX - obstacleRect.right) }
+            ];
+            
+            
+            distances.sort((a, b) => a.distance - b.distance);
+            
+            for (let pos of distances) {
+                // Check if the position is within viewport bounds
+                if (pos.x >= 0 && pos.y >= 0 && 
+                    pos.x + elementWidth <= window.innerWidth && 
+                    pos.y + elementHeight <= window.innerHeight) {
+                    return { x: pos.x, y: pos.y };
+                }
+            }
+            
+            
+            return { x: newX, y: newY };
+        }
+
+        
+        function getExpandedContainerRect(container) {
+            const containerRect = container.getBoundingClientRect();
+            
+            
+            return {
+                left: containerRect.left,
+                top: containerRect.top - 30, 
+                right: containerRect.right,
+                bottom: containerRect.bottom,
+                width: containerRect.width,
+                height: containerRect.height + 30
+            };
+        }
+
+        
+        function makeDraggable(element, container = null, avoidElements = []) {
+            let isDragging = false;
+            let startX, startY, initialX, initialY;
+
+            element.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                
+                const rect = element.getBoundingClientRect();
+                initialX = rect.left;
+                initialY = rect.top;
+                
+                element.style.zIndex = 1000;
+                element.classList.add('dragging');
+                
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                
+                e.preventDefault();
+                
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+                
+                let newX = initialX + deltaX;
+                let newY = initialY + deltaY;
+                
+                if (container) {
+                    const containerRect = container.getBoundingClientRect();
+                    const elementRect = element.getBoundingClientRect();
+                    
+                    newX = Math.max(containerRect.left, Math.min(newX, containerRect.right - elementRect.width));
+                    newY = Math.max(containerRect.top, Math.min(newY, containerRect.bottom - elementRect.height));
+                    
+                    element.style.left = (newX - containerRect.left) + 'px';
+                    element.style.top = (newY - containerRect.top) + 'px';
+                } else {
+
+                    newX = Math.max(0, Math.min(newX, window.innerWidth - element.offsetWidth));
+                    newY = Math.max(0, Math.min(newY, window.innerHeight - element.offsetHeight));
+                    
+                    
+                    const elementRect = {
+                        left: newX,
+                        top: newY,
+                        right: newX + element.offsetWidth,
+                        bottom: newY + element.offsetHeight,
+                        width: element.offsetWidth,
+                        height: element.offsetHeight
+                    };
+                    
+                    for (let avoidElement of avoidElements) {
+                        let avoidRect;
+                        
+                        
+                        if (avoidElement.classList.contains('relative-container')) {
+                            avoidRect = getExpandedContainerRect(avoidElement);
+                        } else {
+                            avoidRect = avoidElement.getBoundingClientRect();
+                        }
+                        
+                        if (rectanglesOverlap(elementRect, avoidRect)) {
+                            const validPosition = getPositionOutsideRect(elementRect, avoidRect, newX, newY);
+                            newX = validPosition.x;
+                            newY = validPosition.y;
+                            break; 
+                        }
+                    }
+                    
+                    element.style.left = newX + 'px';
+                    element.style.top = newY + 'px';
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    element.style.zIndex = '';
+                    element.classList.remove('dragging');
+                }
+            });
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const relativeBox = document.getElementById('dragBoxRelative');
+            const fixedBox = document.getElementById('dragBoxFixed');
+            const relativeContainer = document.getElementById('relativeContainer');
+            
+            
+            makeDraggable(relativeBox, relativeContainer);
+            
+            
+            makeDraggable(fixedBox, null, [relativeContainer]);
+            
+            
+            console.log('Draggable Divs Exercise loaded successfully!');
+            console.log('Green box: Drag within the container');
+            console.log('Blue box: Drag anywhere in the window (cannot enter gray container or yellow warning zone)');
+        });
+    </script>
+</body>
+</html>

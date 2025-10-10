@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bringova - Order Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    
+
+
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <span class="logo-text">bringova</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#" data-tooltip="Live Orders"><i class="fas fa-shopping-bag"></i><span>Live Orders</span></a>
+        <a class="nav-item" href="#" data-tooltip="Order History"><i class="fas fa-history"></i><span>Order History</span></a>
+        <a class="nav-item" href="#" data-tooltip="Offers"><i class="fas fa-percent"></i><span>Offers</span></a>
+        <a class="nav-item" href="#" data-tooltip="Products"><i class="fas fa-box"></i><span>Products</span></a>
+        <a class="nav-item" href="#" data-tooltip="Stock"><i class="fas fa-warehouse"></i><span>Stock</span></a>
+        <a class="nav-item" href="#" data-tooltip="Message"><i class="fas fa-envelope"></i><span>Message</span></a>
+        <a class="nav-item" href="#" data-tooltip="Settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </nav>
+
+      <div class="busy-mode">
+        <div class="busy-mode-toggle">
+          <span>Busy Mode</span>
+          <div class="toggle-switch">
+            <input id="busyToggle" type="checkbox" />
+            <label for="busyToggle"></label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    
+    <main class="main-content">
+      <header class="header">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input class="search-input" placeholder="Search" />
+        </div>
+
+        <div class="header-right">
+          <div class="open-status">
+            <span>Open For Order</span>
+            <div class="status-indicator online"></div>
+          </div>
+          <div class="notification-icon"><i class="fas fa-bell"></i></div>
+          <div class="user-profile" onclick="toggleDropdown()">
+            <div class="avatar"></div>
+            <span class="username">Lubomir Dvorak</span>
+            <i class="fas fa-chevron-down"></i>
+            <div class="profile-dropdown" id="profileDropdown">
+              <a href="#" class="dropdown-item"><i class="fas fa-user"></i>Profile</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-sign-in-alt"></i>Sign In</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-sign-out-alt"></i>Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-wrapper">
+       
+        <div class="order-main">
+          <div class="order-header">
+            <h1 class="order-title">Order Number <span class="order-number">#256894</span></h1>
+            <button class="message-customer-btn"><i class="fas fa-comment"></i>Message Customer</button>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Items summary</h2>
+            <div class="items-table">
+              <div class="table-header">
+                <div class="col-item">Item</div>
+                <div class="col-qty">QTY</div>
+                <div class="col-price">Price</div>
+                <div class="col-total">Total Price</div>
+              </div>
+
+              <div class="table-row">
+                <div class="col-item">
+                  <div class="item-info">
+                    <div class="item-icon chocolate"></div>
+                    <span>Chocolate Milkshake</span>
+                  </div>
+                </div>
+                <div class="col-qty">x 1</div>
+                <div class="col-price">£150.00</div>
+                <div class="col-total">£150.00</div>
+              </div>
+
+              <div class="table-row">
+                <div class="col-item">
+                  <div class="item-info">
+                    <div class="item-icon green-milkshake"></div>
+                    <span>Chocolate Milkshake</span>
+                  </div>
+                </div>
+                <div class="col-qty">x 2</div>
+                <div class="col-price">£7.50</div>
+                <div class="col-total">£15.00</div>
+              </div>
+
+              <div class="table-row">
+                <div class="col-item">
+                  <div class="item-info">
+                    <div class="item-icon bottle"></div>
+                    <span>Finish Washer Large 3Kg</span>
+                  </div>
+                </div>
+                <div class="col-qty">x 3</div>
+                <div class="col-price">£70.00</div>
+                <div class="col-total">£210.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Customer And Order Details</h2>
+            <div class="customer-details">
+              <div class="detail-row" data-tooltip="Customer full name">
+                <span class="detail-label">Customer Name</span>
+                <span class="detail-value">Harun Ustil</span>
+              </div>
+              <div class="detail-row" data-tooltip="Customer contact number">
+                <span class="detail-label">Phone Number</span>
+                <span class="detail-value">7918881829</span>
+              </div>
+              <div class="detail-row" data-tooltip="Packaging preference">
+                <span class="detail-label">Bag Option</span>
+                <span class="detail-value">No Bag</span>
+              </div>
+              <div class="detail-row" data-tooltip="Order fulfillment method">
+                <span class="detail-label">Type</span>
+                <span class="detail-value">Delivery</span>
+              </div>
+              <div class="detail-row" data-tooltip="Special instructions from customer">
+                <span class="detail-label">Note</span>
+                <span class="detail-value">N/A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <aside class="right-sidebar">
+          <div class="rider-card">
+            <h3 class="card-title">Rider Details</h3>
+            <div class="rider-info">
+              <div class="rider-avatar"></div>
+              <div class="rider-details">
+                <span class="rider-name" data-tooltip="Assigned delivery rider">Robert Suvant</span>
+                <button class="track-rider-btn" data-tooltip="Track rider location">Track Rider</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-summary-card">
+            <div class="card-header">
+              <h3 class="card-title">Order summary</h3>
+              <span class="on-the-way" data-tooltip="Current order status">On the Way</span>
+            </div>
+            <div class="summary-details">
+              <div class="summary-row" data-tooltip="Date when order was placed">
+                <span class="summary-label">Order Created</span>
+                <span class="summary-value">Sun, May 7, 2023</span>
+              </div>
+              <div class="summary-row" data-tooltip="Time when order was placed">
+                <span class="summary-label">Order Time</span>
+                <span class="summary-value">06:24 AM</span>
+              </div>
+              <div class="summary-row" data-tooltip="Total cost of items">
+                <span class="summary-label">Subtotal</span>
+                <span class="summary-value">£375.00</span>
+              </div>
+              <div class="summary-row" data-tooltip="Cost of delivery service">
+                <span class="summary-label">Delivery Fee</span>
+                <span class="summary-value">£0.00</span>
+              </div>
+              <div class="summary-row total-row" data-tooltip="Final amount to be paid">
+                <span class="summary-label">Total</span>
+                <span class="summary-value">£375.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-address-card">
+            <h3 class="card-title">Delivery Address</h3>
+            <div class="address-details">
+              <div class="address-row" data-tooltip="Primary delivery address">
+                <span class="address-label">Address line 1:</span>
+                <span class="address-value">14 Anglesey Road</span>
+              </div>
+              <div class="address-row" data-tooltip="Apartment or building information">
+                <span class="address-label">Flat / Building Name:</span>
+                <span class="address-value">James Court</span>
+              </div>
+              <div class="address-row" data-tooltip="Street location">
+                <span class="address-label">Street Name:</span>
+                <span class="address-value">Anglesey Road</span>
+              </div>
+              <div class="address-row" data-tooltip="Postal code for location">
+                <span class="address-label">Postcode:</span>
+                <span class="address-value">En3 4hy</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+   
+    function toggleDropdown() {
+      const dropdown = document.getElementById('profileDropdown');
+      dropdown.classList.toggle('show');
+    }
+
+    
+
+
+
+
+    
+    window.onclick = function(event) {
+      if (!event.target.matches('.user-profile') && !event.target.closest('.user-profile')) {
+        const dropdown = document.getElementById('profileDropdown');
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #4BAEE5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 8px;
+            border: 3px solid #4BAEE5;
+            border-radius: 8px;
+            background: #4BAEE5;
+        }
+
+        .weather-card {
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 32px;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 0;
+            margin-bottom: 32px;
+        }
+
+        .city-input {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+            color: #9ca3af;
+            background: #f9fafb;
+        }
+
+        .city-input::placeholder {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+
+        .city-input:focus {
+            border-color: #3b82f6;
+            background: white;
+        }
+
+        .search-btn {
+            padding: 12px 20px;
+            background-color: #3b82f6;
+            color: white;
+            border: 1px solid #3b82f6;
+            border-radius: 0 6px 6px 0;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .search-btn:active {
+            background-color: #1d4ed8;
+        }
+
+        .weather-info {
+            margin-bottom: 24px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            color: #1f2937;
+            font-weight: 400;
+        }
+
+        .value {
+            color: #1f2937;
+            font-weight: 400;
+        }
+
+        .weather-icon-section {
+            margin-top: 24px;
+        }
+
+        .weather-icon-section .label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #1f2937;
+            font-weight: 400;
+        }
+
+        .icon-container {
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .weather-icon {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .error-message {
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+            border: 1px solid #fecaca;
+            font-size: 14px;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .loading .search-btn {
+            background-color: #6b7280;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card">
+            <h1 class="title">Weather Dashboard</h1>
+            
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name"
+                    class="city-input"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            
+            <div class="weather-info">
+                <div class="info-row">
+                    <span class="label">City Name:</span>
+                    <span class="value" id="cityName">San Francisco</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Temperature:</span>
+                    <span class="value" id="temperature">18°C</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Humidity:</span>
+                    <span class="value" id="humidity">72%</span>
+                </div>
+            </div>
+            
+            <div class="weather-icon-section">
+                <span class="label">Weather Icon:</span>
+                <div class="icon-container" id="iconContainer">
+                    <!-- Weather icon will be displayed here -->
+                </div>
+            </div>
+            
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // OpenWeatherMap API configuration
+        const API_KEY = 'YOUR_API_KEY_HERE'; // Replace with your OpenWeatherMap API key
+        const API_BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+        // DOM elements
+        const cityInput = document.getElementById('cityInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const cityName = document.getElementById('cityName');
+        const temperature = document.getElementById('temperature');
+        const humidity = document.getElementById('humidity');
+        const iconContainer = document.getElementById('iconContainer');
+        const errorMessage = document.getElementById('errorMessage');
+        const weatherCard = document.querySelector('.weather-card');
+
+        // Event listeners
+        searchBtn.addEventListener('click', handleSearch);
+        cityInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+
+        // Handle search functionality
+        async function handleSearch() {
+            const city = cityInput.value.trim();
+            
+            if (!city) {
+                showError('Please enter a city name');
+                return;
+            }
+            
+            await fetchWeatherData(city);
+        }
+
+        // Fetch weather data from OpenWeatherMap API
+        async function fetchWeatherData(city) {
+            try {
+                // Show loading state
+                showLoading(true);
+                hideError();
+                
+                // Construct API URL
+                const url = `${API_BASE_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+                
+                // Make API request
+                const response = await fetch(url);
+                
+                // Check if request was successful
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error('City not found. Please check the spelling and try again.');
+                    } else if (response.status === 401) {
+                        throw new Error('Invalid API key. Please check your configuration.');
+                    } else {
+                        throw new Error(`HTTP ${response.status}: Unable to fetch weather data`);
+                    }
+                }
+                
+                // Parse JSON response
+                const data = await response.json();
+                
+                // Update UI with weather data
+                updateWeatherDisplay(data);
+                
+            } catch (error) {
+                console.error('Error fetching weather data:', error);
+                
+                // Handle different types of errors
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    showError('Network error. Please check your internet connection and try again.');
+                } else {
+                    showError(error.message);
+                }
+            } finally {
+                // Hide loading state
+                showLoading(false);
+            }
+        }
+
+        // Update the weather display with fetched data
+        function updateWeatherDisplay(data) {
+            // Update city name
+            cityName.textContent = `${data.name}`;
+            
+            // Update temperature (rounded to nearest integer)
+            temperature.textContent = `${Math.round(data.main.temp)}°C`;
+            
+            // Update humidity
+            humidity.textContent = `${data.main.humidity}%`;
+            
+            // Update weather icon
+            displayWeatherIcon(data.weather[0]);
+            
+            // Clear input field
+            cityInput.value = '';
+        }
+
+        // Display weather icon
+        function displayWeatherIcon(weather) {
+            const iconCode = weather.icon;
+            const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+            
+            // Create and configure image element
+            const iconImg = document.createElement('img');
+            iconImg.src = iconUrl;
+            iconImg.alt = weather.description;
+            iconImg.title = weather.main;
+            iconImg.className = 'weather-icon';
+            
+            // Handle image load error
+            iconImg.onerror = () => {
+                iconContainer.innerHTML = '<span style="color: #6b7280;">Icon unavailable</span>';
+            };
+            
+            // Clear container and add new icon
+            iconContainer.innerHTML = '';
+            iconContainer.appendChild(iconImg);
+        }
+
+        // Show error message
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        // Hide error message
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        // Show/hide loading state
+        function showLoading(isLoading) {
+            if (isLoading) {
+                weatherCard.classList.add('loading');
+                searchBtn.textContent = 'Searching...';
+            } else {
+                weatherCard.classList.remove('loading');
+                searchBtn.textContent = 'Search';
+            }
+        }
+    </script>
+</body>
+</html>

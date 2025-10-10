@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        
+        <aside class="sidebar collapsed" id="sidebar">
+            
+            <nav class="sidebar-nav">
+                <div class="sidebar-indicator" id="sidebarIndicator"></div>
+                <ul class="nav-list">
+
+                    <li class="nav-item" id="dashboardItem" data-index="0">
+                        <a href="#" class="nav-link" data-tooltip="Dashboard">
+                            <i class="fas fa-th-large nav-icon"></i>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+
+                        <div class="dashboard-popup" id="dashboardPopup">
+                            <div class="popup-header">
+                                <div class="popup-profile">
+                                    <img src="https://up.yimg.com/ib/th/id/OIP.mQVHVSOBHwUm0O_6JWXYAwHaHa?pid=Api&rs=1&c=1&qlt=95&w=112&h=112" alt="Helen Derinlacs" class="popup-avatar">
+                                    <div class="popup-user-info">
+                                        <h3 class="popup-name">Helen Derinlacs</h3>
+                                        <p class="popup-title">Sales Manager</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="popup-menu">
+
+                                <div class="popup-indicator" id="popupIndicator"></div>
+                                <div class="popup-menu-content">
+                                    <a href="#" class="popup-item" data-index="0">
+                                        <i class="fas fa-th-large"></i>
+                                        <span>Dashboard</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="1">
+                                        <i class="fas fa-box"></i>
+                                        <span>Product Management</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="2">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>Sales Management</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="3">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        <span>Order Management</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="4">
+                                        <i class="fas fa-users"></i>
+                                        <span>Customers Status</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="5">
+                                        <i class="fas fa-calendar-day"></i>
+                                        <span>Daily Order</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="6">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>Order Details</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="7">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <span>Leaderboards</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="8">
+                                        <i class="fas fa-truck"></i>
+                                        <span>Supplier Management</span>
+                                    </a>
+                                    <a href="#" class="popup-item" data-index="9">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span>Supplier Details</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="popup-bottom">
+                                <div class="popup-help-item">
+                                    <i class="far fa-question-circle"></i>
+                                    <span>Help Started</span>
+                                </div>
+                                <div class="popup-help-item">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Add New Folder</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+
+                    <li class="nav-item" data-index="1">
+                        <a href="#" class="nav-link" data-tooltip="Analytics">
+                            <i class="fas fa-chart-line nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                     <li class="nav-item" data-index="2">
+                        <a href="#" class="nav-link" data-tooltip="Users">
+                            <i class="fas fa-users nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item" data-index="3">
+                        <a href="#" class="nav-link" data-tooltip="Database">
+                            <i class="fas fa-database nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item" data-index="4">
+                        <a href="#" class="nav-link" data-tooltip="Settings">
+                            <i class="fas fa-cog nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item" data-index="5">
+                        <a href="#" class="nav-link" data-tooltip="Messages">
+                            <i class="fas fa-envelope nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item" data-index="6">
+                        <a href="#" class="nav-link" data-tooltip="Files">
+                            <i class="fas fa-folder nav-icon"></i>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item" data-index="7">
+                        <a href="#" class="nav-link" data-tooltip="Profile">
+                            <i class="fas fa-user nav-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-tooltip="More Options">
+                        <i class="fas fa-ellipsis-h nav-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="content-header">
+                <div class="header-left">
+                    <h1 class="page-title">
+                        Order Details
+                        <i class="far fa-question-circle title-help"></i>
+                    </h1>
+                    <p class="page-description">
+                        In this service details section, you can review and manage all orders within your network. You can view, edit and many information such as ID of all orders, ordered products, order date, price and order status. Access to this area is limited. Only administrators and team leaders can match the changes you make will be approved after they are checked.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+
+                    <div class="header-indicator" id="headerIndicator"></div>
+                    <button class="btn-secondary" data-btn-index="0">
+                        <i class="fas fa-external-link-alt"></i>
+                        Open Documentation
+                    </button>
+                    <button class="btn-primary" data-btn-index="1">
+                        Setup Details
+                    </button>
+                    <button class="btn-menu" data-btn-index="2">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+            </header>
+
+
+            <div class="tab-navigation">
+                <div class="tab-container">
+                    <div class="tab-highlight" id="tabHighlight"></div>
+                    <button class="tab active" data-tab="all">All Orders</button>
+                    <button class="tab" data-tab="completed">Completed</button>
+                    <button class="tab" data-tab="continuing">Continuing</button>
+                    <button class="tab" data-tab="restitute">Restitute</button>
+                    <button class="tab" data-tab="canceled">Canceled</button>
+                </div>
+            </div>
+
+
+            <div class="search-filters">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search for order ID, customer, order status or something..." class="search-input">
+                </div>
+                <div class="filter-actions">
+                    <button class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                        Filters
+                    </button>
+                    <button class="filter-btn">
+                        <i class="fas fa-paperclip"></i>
+                        Attachment
+                    </button>
+                    <div class="export-dropdown">
+                        <button class="export-btn" id="exportBtn">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                        <div class="export-menu" id="exportMenu">
+                            <div class="export-option" data-format="xlsx">
+                                Export as .xlsx
+                            </div>
+                            <div class="export-option" data-format="doc">
+                                Export as .doc
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID <i class="fas fa-sort sort-icon"></i></th>
+                            <th>Customer <i class="fas fa-sort sort-icon"></i></th>
+                            <th>Order</th>
+                            <th>Delivery Date <i class="fas fa-sort sort-icon"></i></th>
+                            <th>Delivery Pricing <i class="fas fa-sort sort-icon"></i></th>
+                            <th>Delivery Status <i class="fas fa-sort sort-icon"></i></th>
+                            <th>Payment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AANQ2508</td>
+                            <td>Olivera Nules</td>
+                            <td>Nike T-Shirt</td>
+                            <td>12.04.2021</td>
+                            <td>$24.90</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td>Credit Card</td>
+                        </tr>
+                        <tr>
+                            <td>SRT32123</td>
+                            <td>Alexandre Selmadl</td>
+                            <td>Adidas Hat</td>
+                            <td>22.05.2021</td>
+                            <td>$19.90</td>
+                            <td><span class="status status-complete">Complete</span></td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                        <tr>
+                            <td>TML30121</td>
+                            <td>Seiman Kalman</td>
+                            <td>Hummel Sneakers</td>
+                            <td>08.03.2021</td>
+                            <td>$89.90</td>
+                            <td><span class="status status-complete">Complete</span></td>
+                            <td>Credit Card</td>
+                        </tr>
+                        <tr>
+                            <td>KKA43012</td>
+                            <td>David Govermi</td>
+                            <td>Puma Shorts</td>
+                            <td>16.06.2021</td>
+                            <td>$19.90</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td>Credit Card <i class="fas fa-external-link-alt table-external"></i></td>
+                        </tr>
+                        <tr>
+                            <td>NHK53563</td>
+                            <td>Marcus Gonthales</td>
+                            <td>Nike Glove</td>
+                            <td>24.04.2021</td>
+                            <td>$39.90</td>
+                            <td><span class="status status-continue">Continue</span></td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                        <tr>
+                            <td>TTS23089</td>
+                            <td>Kemal Solomon</td>
+                            <td>Nike Hat</td>
+                            <td>14.04.2021</td>
+                            <td>$29.90</td>
+                            <td><span class="status status-canceled">Canceled</span></td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                        <tr>
+                            <td>KLD24010</td>
+                            <td>Henry Kwsale</td>
+                            <td>Adidas Sneakers</td>
+                            <td>12.05.2021</td>
+                            <td>$99.90</td>
+                            <td><span class="status status-complete">Complete</span></td>
+                            <td>Credit Card</td>
+                        </tr>
+                        <tr>
+                            <td>ABL90821</td>
+                            <td>Hanna Marina</td>
+                            <td>Puma Bag</td>
+                            <td>01.06.2021</td>
+                            <td>$39.90</td>
+                            <td><span class="status status-continue">Continue</span></td>
+                            <td>PayPal</td>
+                        </tr>
+                        <tr>
+                            <td>HJS09213</td>
+                            <td>Steven Kalman</td>
+                            <td>Nike Bag</td>
+                            <td>20.02.2021</td>
+                            <td>$49.90</td>
+                            <td><span class="status status-canceled">Canceled</span></td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                        <tr>
+                            <td>HPQ30421</td>
+                            <td>Haruna Mahmudi</td>
+                            <td>Adidas Sneakers</td>
+                            <td>24.08.2021</td>
+                            <td>$79.90</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td>Credit Card</td>
+                        </tr>
+                        <tr>
+                            <td>HRS12040</td>
+                            <td>Selen Selman</td>
+                            <td>Hummel Hat</td>
+                            <td>12.06.2021</td>
+                            <td>$14.90</td>
+                            <td><span class="status status-complete">Complete</span></td>
+                            <td>Bank Transfer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div class="table-footer">
+                <div class="footer-left">
+                    1-11 of 1000 pages
+                </div>
+                <div class="footer-right">
+                    <span class="footer-text">The page prints on:</span>
+                    <select class="page-select">
+                        <option>1</option>
+                    </select>
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const tabs = document.querySelectorAll('.tab');
+            const tabHighlight = document.getElementById('tabHighlight');
+            const exportBtn = document.getElementById('exportBtn');
+            const exportMenu = document.getElementById('exportMenu');
+            const dashboardItem = document.getElementById('dashboardItem');
+            const dashboardPopup = document.getElementById('dashboardPopup');
+            const tooltip = document.getElementById('tooltip');
+            const sidebarIndicator = document.getElementById('sidebarIndicator');
+            const popupIndicator = document.getElementById('popupIndicator');
+            const headerIndicator = document.getElementById('headerIndicator');
+            const navItems = document.querySelectorAll('.sidebar-nav .nav-item, .sidebar-bottom .nav-item');
+            const popupItems = document.querySelectorAll('.popup-item');
+            const headerButtons = document.querySelectorAll('.header-actions button[data-btn-index]');
+
+
+            function updateSidebarHeight() {
+                const sidebar = document.getElementById('sidebar');
+                const body = document.body;
+                const html = document.documentElement;
+                
+                const documentHeight = Math.max(
+                    body.scrollHeight,
+                    body.offsetHeight,
+                    html.clientHeight,
+                    html.scrollHeight,
+                    html.offsetHeight
+                );
+                
+                sidebar.style.height = documentHeight + 'px';
+            }
+
+
+            function adjustPopupHeight() {
+                const popup = document.getElementById('dashboardPopup');
+                const viewportHeight = window.innerHeight;
+                const popupTop = 20;
+                const popupBottom = 40;
+                
+                const availableHeight = viewportHeight - popupTop - popupBottom;
+                popup.style.height = availableHeight + 'px';
+            }
+
+
+            function updateSidebarIndicator(targetItem) {
+                if (!targetItem) return;
+                
+                if (targetItem.closest('.sidebar-bottom')) {
+                    sidebarIndicator.classList.remove('show');
+                    return;
+                }
+                
+                const itemRect = targetItem.getBoundingClientRect();
+                const sidebarRect = document.querySelector('.sidebar-nav').getBoundingClientRect();
+                const topPosition = itemRect.top - sidebarRect.top;
+                
+                sidebarIndicator.style.top = topPosition + 'px';
+                sidebarIndicator.classList.add('show');
+            }
+
+
+            function updatePopupIndicator(targetItem) {
+                if (!targetItem) return;
+                
+                const itemRect = targetItem.getBoundingClientRect();
+                const menuRect = document.querySelector('.popup-menu-content').getBoundingClientRect();
+                const scrollTop = document.querySelector('.popup-menu-content').scrollTop || 0;
+                const topPosition = itemRect.top - menuRect.top + scrollTop;
+                
+                popupIndicator.style.top = topPosition + 'px';
+                popupIndicator.classList.add('show');
+            }
+
+            function updateHeaderIndicator(targetButton) {
+                if (!targetButton) return;
+                
+                const buttonRect = targetButton.getBoundingClientRect();
+                const headerRect = document.querySelector('.header-actions').getBoundingClientRect();
+                const leftPosition = buttonRect.left - headerRect.left;
+                const width = buttonRect.width;
+                
+                headerIndicator.style.left = leftPosition + 'px';
+                headerIndicator.style.width = width + 'px';
+                headerIndicator.classList.add('show');
+            }
+
+
+            updateSidebarHeight();
+            updateTabHighlight(document.querySelector('.tab.active'));
+
+            headerButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    updateHeaderIndicator(this);
+                });
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const index = this.dataset.btnIndex;
+                    
+                    headerButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    updateHeaderIndicator(this);
+                    
+                    if (index === '0') {
+                        alert('Open Documentation clicked');
+                    } else if (index === '1') {
+                        alert('Setup Details clicked');
+                    } else if (index === '2') {
+                        alert('Menu clicked');
+                    }
+                });
+            });
+
+
+            document.querySelector('.header-actions').addEventListener('mouseleave', function() {
+                const activeButton = document.querySelector('.header-actions button.active');
+                if (activeButton) {
+                    updateHeaderIndicator(activeButton);
+                } else {
+                    headerIndicator.classList.remove('show');
+                }
+            });
+
+
+            navItems.forEach(item => {
+                const link = item.querySelector('.nav-link');
+                
+                item.addEventListener('mouseenter', function() {
+                    updateSidebarIndicator(this);
+                });
+                
+                link.addEventListener('click', function(e) {
+                    if (item === dashboardItem) return;
+                    e.preventDefault();
+                    
+                    if (!item.closest('.sidebar-bottom')) {
+                        document.querySelectorAll('.sidebar-nav .nav-item').forEach(nav => nav.classList.remove('active'));
+                        item.classList.add('active');
+                        updateSidebarIndicator(item);
+                    }
+                });
+            });
+
+            document.querySelector('.sidebar-nav').addEventListener('mouseleave', function() {
+                const activeItem = document.querySelector('.sidebar-nav .nav-item.active');
+                if (activeItem) {
+                    updateSidebarIndicator(activeItem);
+                } else {
+                    sidebarIndicator.classList.remove('show');
+                }
+            });
+
+
+            popupItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    updatePopupIndicator(this);
+                });
+                
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    popupItems.forEach(popup => {
+                        popup.classList.remove('active', 'current');
+                    });
+                    
+                    this.classList.add('current');
+                    updatePopupIndicator(this);
+                });
+            });
+
+            document.querySelector('.popup-menu-content').addEventListener('mouseleave', function() {
+                const currentItem = document.querySelector('.popup-item.current');
+                if (currentItem) {
+                    updatePopupIndicator(currentItem);
+                } else {
+                    popupIndicator.classList.remove('show');
+                }
+            });
+
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    updateTabHighlight(this);
+                });
+
+                tab.addEventListener('mouseenter', function() {
+                    updateTabHighlight(this);
+                });
+            });
+
+            document.querySelector('.tab-container').addEventListener('mouseleave', function() {
+                updateTabHighlight(document.querySelector('.tab.active'));
+            });
+
+            function updateTabHighlight(activeTab) {
+                const tabRect = activeTab.getBoundingClientRect();
+                const containerRect = document.querySelector('.tab-container').getBoundingClientRect();
+                const leftPosition = tabRect.left - containerRect.left;
+                const width = tabRect.width;
+                
+                tabHighlight.style.left = leftPosition + 'px';
+                tabHighlight.style.width = width + 'px';
+            }
+
+
+            dashboardItem.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                adjustPopupHeight();
+                dashboardPopup.classList.toggle('show');
+                
+                if (dashboardPopup.classList.contains('show')) {
+                    setTimeout(() => {
+                        popupIndicator.classList.remove('show');
+                    }, 100);
+                }
+            });
+
+            document.addEventListener('click', function() {
+                dashboardPopup.classList.remove('show');
+            });
+
+            dashboardPopup.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            // Help items functionality in popup
+            const popupHelpItems = document.querySelectorAll('.popup-help-item');
+            popupHelpItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const text = this.querySelector('span').textContent;
+                    if (text === 'Help Started') {
+                        alert('Help Started clicked - Add your help functionality here');
+                    } else if (text === 'Add New Folder') {
+                        alert('Add New Folder clicked - Add your folder creation functionality here');
+                    }
+                });
+            });
+
+            
+            exportBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                exportMenu.classList.toggle('show');
+            });
+
+            document.querySelectorAll('.export-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const format = this.dataset.format;
+                    alert(`Exporting as ${format.toUpperCase()}`);
+                    exportMenu.classList.remove('show');
+                });
+            });
+
+            document.addEventListener('click', function() {
+                exportMenu.classList.remove('show');
+            });
+
+            
+            const tooltipElements = document.querySelectorAll('[data-tooltip]');
+            
+            tooltipElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    const tooltipText = this.dataset.tooltip;
+                    tooltip.textContent = tooltipText;
+                    tooltip.classList.add('show');
+                    
+                    const rect = this.getBoundingClientRect();
+                    tooltip.style.left = rect.right + 10 + 'px';
+                    tooltip.style.top = rect.top + (rect.height / 2) - (tooltip.offsetHeight / 2) + 'px';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    tooltip.classList.remove('show');
+                });
+            });
+
+            
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const tableRows = document.querySelectorAll('.data-table tbody tr');
+                
+                tableRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+
+            
+            window.addEventListener('resize', function() {
+                updateSidebarHeight();
+                
+                if (dashboardPopup.classList.contains('show')) {
+                    adjustPopupHeight();
+                    const currentPopupItem = document.querySelector('.popup-item.current');
+                    if (currentPopupItem) {
+                        setTimeout(() => updatePopupIndicator(currentPopupItem), 100);
+                    }
+                }
+                
+                const activeSidebarItem = document.querySelector('.sidebar-nav .nav-item.active');
+                if (activeSidebarItem) {
+                    updateSidebarIndicator(activeSidebarItem);
+                }
+                
+                const activeHeaderButton = document.querySelector('.header-actions button.active');
+                if (activeHeaderButton) {
+                    updateHeaderIndicator(activeHeaderButton);
+                }
+                
+                updateTabHighlight(document.querySelector('.tab.active'));
+            });
+        });
+    </script>
+</body>
+</html>

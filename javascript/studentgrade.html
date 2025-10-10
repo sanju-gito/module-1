@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grades Manager</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 280px;
+            background-color: #ffffff;
+            border: 2px solid #4a90e2;
+            padding: 20px;
+            box-shadow: none;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #000000;
+            font-weight: normal;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cccccc;
+            font-size: 12px;
+            color: #999999;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder, input[type="number"]::placeholder {
+            color: #999999;
+            font-size: 12px;
+        }
+
+        .button-section {
+            margin-bottom: 25px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .grades-section h2 {
+            margin-bottom: 12px;
+            color: #000000;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .grades-list {
+            margin-bottom: 15px;
+        }
+
+        .student-item {
+            font-size: 12px;
+            color: #000000;
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .empty-state {
+            font-size: 12px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        .calculate-section {
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .average-section {
+            text-align: left;
+        }
+
+        .average-label {
+            font-size: 14px;
+            color: #000000;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .average-value {
+            font-size: 12px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Grades Manager</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter student name">
+            </div>
+            
+            <div class="input-group">
+                <label for="grade">Grade:</label>
+                <input type="text" id="grade" placeholder="Enter grade">
+            </div>
+        </div>
+        
+        <div class="button-section">
+            <button id="addStudentBtn">Add Student</button>
+            <button id="displayGradesBtn">Display Grades</button>
+        </div>
+        
+        <div class="grades-section">
+            <h2>Grades List:</h2>
+            <div id="gradesList" class="grades-list">
+                <div class="student-item">1. Student Name - Grade</div>
+                <div class="student-item">2. Student Name - Grade</div>
+            </div>
+            
+            <div class="calculate-section">
+                <button id="calculateAverageBtn">Calculate Average Grade</button>
+            </div>
+            
+            <div class="average-section">
+                <div class="average-label">Average Grade:</div>
+                <div id="averageGrade" class="average-value"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array to store student objects
+        let students = [];
+
+        // Get DOM elements
+        const studentNameInput = document.getElementById('studentName');
+        const gradeInput = document.getElementById('grade');
+        const addStudentBtn = document.getElementById('addStudentBtn');
+        const displayGradesBtn = document.getElementById('displayGradesBtn');
+        const calculateAverageBtn = document.getElementById('calculateAverageBtn');
+        const gradesList = document.getElementById('gradesList');
+        const averageGrade = document.getElementById('averageGrade');
+
+        // Function to validate input
+        function validateInput(name, grade) {
+            if (!name.trim()) {
+                alert('Please enter a student name');
+                return false;
+            }
+
+            if (grade === '' || grade === null) {
+                alert('Please enter a grade');
+                return false;
+            }
+
+            const numericGrade = parseFloat(grade);
+            if (isNaN(numericGrade)) {
+                alert('Grade must be a valid number');
+                return false;
+            }
+
+            if (numericGrade < 0 || numericGrade > 100) {
+                alert('Grade must be between 0 and 100');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Function to add student to the array
+        function addStudent() {
+            const name = studentNameInput.value.trim();
+            const grade = parseFloat(gradeInput.value);
+
+            if (validateInput(name, gradeInput.value)) {
+                const student = {
+                    id: Date.now(),
+                    name: name,
+                    grade: grade
+                };
+
+                students.push(student);
+                
+                // Clear input fields
+                studentNameInput.value = '';
+                gradeInput.value = '';
+                
+                alert(`${name} added successfully!`);
+            }
+        }
+
+        // Function to display all students and their grades
+        function displayGrades() {
+            if (students.length === 0) {
+                gradesList.innerHTML = '<div class="empty-state">No students added yet</div>';
+                return;
+            }
+
+            const studentsHTML = students.map((student, index) => 
+                `<div class="student-item">${index + 1}. ${student.name} - ${student.grade}</div>`
+            ).join('');
+
+            gradesList.innerHTML = studentsHTML;
+        }
+
+        // Function to calculate average grade using reduce method
+        function calculateAverage() {
+            if (students.length === 0) {
+                alert('No students to calculate average for');
+                return;
+            }
+
+            const totalGrades = students.reduce((sum, student) => sum + student.grade, 0);
+            const average = totalGrades / students.length;
+            averageGrade.textContent = average.toFixed(1);
+        }
+
+        // Event listeners
+        addStudentBtn.addEventListener('click', addStudent);
+        displayGradesBtn.addEventListener('click', displayGrades);
+        calculateAverageBtn.addEventListener('click', calculateAverage);
+
+        // Allow Enter key to add student
+        studentNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                gradeInput.focus();
+            }
+        });
+
+        gradeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addStudent();
+            }
+        });
+
+        // Initialize with placeholder content as shown in the image
+        displayGrades();
+    </script>
+</body>
+</html>

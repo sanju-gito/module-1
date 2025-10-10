@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    :root {
+      --blue: #0d6efd;
+      --red: #dc3545;
+      --border: #e9ecef;
+      --text: #212529;
+      --muted: #6c757d;
+      --bg: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #f8f9fa;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      width: min(640px, 92vw);
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    }
+
+    h1 { margin: 0 0 16px 0; }
+
+    #task-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #task-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    #add-btn {
+      padding: 10px 14px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .task:first-child { border-top: 1px solid var(--border); }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .task .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .task.completed .title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .task-actions .delete {
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .task-actions .edit {
+      background: #e7f1ff;
+      color: #0b5ed7;
+      border: 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .edit-input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 8px;
+      border: 1px solid var(--blue);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>To-Do List</h1>
+
+    <form id="task-form" autocomplete="off">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Enter new task"
+        aria-label="New task"
+        required
+      />
+      <button id="add-btn" type="submit">Add Task</button>
+    </form>
+
+    <ul id="task-list" aria-live="polite"></ul>
+  </main>
+
+  <script>
+    // State
+    let tasks = [];
+    let uid = 0;
+
+    // DOM refs
+    const form = document.getElementById('task-form');
+    const input = document.getElementById('task-input');
+    const list = document.getElementById('task-list');
+
+    /* ————— Utilities ————— */
+    const newId = () => String(++uid);
+
+    function createTask(title) {
+      return { id: newId(), title: title.trim(), completed: false };
+    }
+
+    function addTask(title) {
+      if (!title.trim()) return;
+      const task = createTask(title);
+      tasks.push(task);
+      renderTask(task);
+      form.reset();
+      input.focus();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      document.querySelector(`li.task[data-id="${id}"]`)?.remove();
+    }
+
+    function toggleComplete(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      t.completed = !t.completed;
+      const li = document.querySelector(`li.task[data-id="${id}"]`);
+      if (li) li.classList.toggle('completed', t.completed);
+      const checkbox = li?.querySelector('input.toggle');
+      if (checkbox) checkbox.checked = t.completed;
+    }
+
+    function startEdit(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      const li = document.querySelector(`li.task[data-id="${id}"]`);
+      const span = li.querySelector('.title');
+
+      // Replace span with an input for inline edit
+      const edit = document.createElement('input');
+      edit.type = 'text';
+      edit.value = t.title;
+      edit.className = 'edit-input';
+
+      span.replaceWith(edit);
+      edit.focus();
+      edit.select();
+
+      const commit = () => finishEdit(id, edit.value);
+      const cancel = () => finishEdit(id, t.title);
+
+      edit.addEventListener('keydown', e => {
+        if (e.key === 'Enter') commit();
+        if (e.key === 'Escape') cancel();
+      });
+      edit.addEventListener('blur', commit);
+    }
+
+    function finishEdit(id, newTitle) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+
+      t.title = newTitle.trim() || t.title;
+
+      const li = document.querySelector(`li.task[data-id="${id}"]`);
+      const edit = li.querySelector('.edit-input');
+
+      const span = document.createElement('span');
+      span.className = 'title';
+      span.textContent = t.title;
+
+      if (edit) edit.replaceWith(span);
+    }
+
+    /* ————— Rendering ————— */
+    function renderTask(task) {
+      const li = document.createElement('li');
+      li.className = 'task';
+      li.dataset.id = task.id;
+      if (task.completed) li.classList.add('completed');
+
+      li.innerHTML = `
+        <label class="task-left">
+          <input class="toggle" type="checkbox" ${task.completed ? 'checked' : ''} />
+          <span class="title">${task.title}</span>
+        </label>
+        <div class="task-actions">
+          <button class="edit">Edit</button>
+          <button class="delete">Delete</button>
+        </div>
+      `;
+
+      list.appendChild(li);
+    }
+
+    function renderAll() {
+      list.innerHTML = '';
+      tasks.forEach(renderTask);
+    }
+
+    /* ————— Event wiring ————— */
+
+    // Add via form submit
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      addTask(input.value);
+    });
+
+    // Event delegation for clicks inside the list
+    list.addEventListener('click', e => {
+      const li = e.target.closest('li.task');
+      if (!li) return;
+      const id = li.dataset.id;
+
+      if (e.target.matches('button.delete')) {
+        deleteTask(id);
+        return;
+      }
+
+      if (e.target.matches('button.edit')) {
+        startEdit(id);
+        return;
+      }
+
+      // Clicking text area toggles completion
+      if (e.target.matches('span.title') || e.target.closest('.task-left')) {
+        if (!e.target.matches('input.toggle')) {
+          toggleComplete(id);
+        }
+      }
+    });
+
+    // Event delegation for checkbox changes
+    list.addEventListener('change', e => {
+      if (!e.target.matches('input.toggle')) return;
+      const li = e.target.closest('li.task');
+      if (!li) return;
+      toggleComplete(li.dataset.id);
+    });
+
+    /* ————— Init ————— */
+    renderAll();
+  </script>
+</body>
+</html>

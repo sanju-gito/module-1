@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            background: white;
+            border: 3px solid #4a90e2;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            margin: 0 0 32px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.2;
+        }
+        
+        .form-section {
+            margin-bottom: 48px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            height: 44px;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #999;
+            background-color: #fafafa;
+            box-sizing: border-box;
+            outline: none;
+        }
+        
+        /* Remove number input arrows/spinners */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            color: #333;
+            border-color: #4a90e2;
+        }
+        
+        input::placeholder {
+            color: #999;
+        }
+        
+        .add-button {
+            width: 100%;
+            height: 48px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+        .add-button:hover {
+            background-color: #0056b3;
+        }
+        
+        .inventory-section h2 {
+            margin: 0 0 24px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.2;
+        }
+        
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        
+        .inventory-table th {
+            background-color: #f8f9fa;
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+            border: 1px solid #ddd;
+        }
+        
+        .inventory-table td {
+            padding: 16px 12px;
+            border: 1px solid #ddd;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .inventory-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .empty-inventory {
+            text-align: center;
+            padding: 32px;
+            color: #666;
+            font-style: italic;
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Inventory System</h1>
+        
+        <div class="form-section">
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Name:</label>
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Price:</label>
+                    <input type="number" id="productPrice" placeholder="Enter product price" step="0.01" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productQuantity">Quantity:</label>
+                    <input type="text" id="productQuantity" placeholder="Enter product quantity" pattern="[0-9]+" required>
+                </div>
+                
+                <button type="submit" class="add-button">Add Product</button>
+            </form>
+        </div>
+        
+        <div class="inventory-section">
+            <h2>Inventory List</h2>
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <tr>
+                        <td colspan="3" class="empty-inventory">No products added yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Product constructor class with required methods
+        class Product {
+            constructor(name, price, quantity) {
+                this.name = name;
+                this.price = parseFloat(price);
+                this.quantity = parseInt(quantity);
+            }
+            
+            // Method to update quantity
+            updateQuantity(newQuantity) {
+                this.quantity = parseInt(newQuantity);
+            }
+            
+            // Method to add stock
+            addStock(amount) {
+                this.quantity += parseInt(amount);
+            }
+            
+            // Method to remove stock
+            removeStock(amount) {
+                const removeAmount = parseInt(amount);
+                if (this.quantity >= removeAmount) {
+                    this.quantity -= removeAmount;
+                    return true;
+                }
+                return false;
+            }
+            
+            // Method to display product details
+            displayDetails() {
+                return `Product: ${this.name}, Price: $${this.price.toFixed(2)}, Quantity: ${this.quantity}`;
+            }
+            
+            // Method to get formatted price
+            getFormattedPrice() {
+                return `$${this.price.toFixed(2)}`;
+            }
+        }
+
+        // InventoryManager class
+        class InventoryManager {
+            constructor() {
+                this.inventory = []; // Empty inventory array initially
+                this.products = {}; // For quick product lookup
+            }
+            
+            // Add product to inventory
+            addProduct(name, price, quantity) {
+                // Check if product already exists
+                if (this.products[name]) {
+                    this.products[name].addStock(quantity);
+                    return this.products[name];
+                }
+                
+                const product = new Product(name, price, quantity);
+                this.inventory.push(product);
+                this.products[name] = product;
+                return product;
+            }
+            
+            // Find product by name
+            findProduct(name) {
+                return this.products[name] || null;
+            }
+            
+            // Add stock to existing product
+            addStock(productName, amount) {
+                const product = this.findProduct(productName);
+                if (product) {
+                    product.addStock(amount);
+                    return { success: true, message: `Added ${amount} units to ${productName}` };
+                }
+                return { success: false, message: `Product "${productName}" not found` };
+            }
+            
+            // Remove stock from existing product
+            removeStock(productName, amount) {
+                const product = this.findProduct(productName);
+                if (product) {
+                    if (product.removeStock(amount)) {
+                        return { success: true, message: `Removed ${amount} units from ${productName}` };
+                    }
+                    return { success: false, message: `Insufficient stock for ${productName}` };
+                }
+                return { success: false, message: `Product "${productName}" not found` };
+            }
+            
+            // Update the HTML table to show current inventory
+            updateTable() {
+                const tableBody = document.getElementById('inventoryTableBody');
+                
+                // If inventory is empty, show empty message
+                if (this.inventory.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="3" class="empty-inventory">No products added yet</td></tr>';
+                    return;
+                }
+                
+                // Show all products in inventory
+                tableBody.innerHTML = this.inventory.map(product => 
+                    `<tr>
+                        <td>${product.name}</td>
+                        <td>${product.getFormattedPrice()}</td>
+                        <td>${product.quantity}</td>
+                    </tr>`
+                ).join('');
+            }
+        }
+
+        // Initialize empty inventory manager
+        const inventoryManager = new InventoryManager();
+
+        // Handle form submission
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value.trim();
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const quantityInput = document.getElementById('productQuantity').value.trim();
+            
+            // Parse quantity manually from text input
+            const quantity = parseInt(quantityInput);
+            
+            // Validate input
+            if (name && !isNaN(price) && !isNaN(quantity) && price >= 0 && quantity >= 0) {
+                // Add product to inventory
+                inventoryManager.addProduct(name, price, quantity);
+                
+                // Update the table display
+                inventoryManager.updateTable();
+                
+                // Clear form inputs
+                document.getElementById('productName').value = '';
+                document.getElementById('productPrice').value = '';
+                document.getElementById('productQuantity').value = '';
+                
+                console.log(`Product "${name}" added successfully!`);
+            } else {
+                alert('Please fill in all fields with valid values.');
+            }
+        });
+
+        // Initial table update (shows empty inventory)
+        inventoryManager.updateTable();
+    </script>
+</body>
+</html>

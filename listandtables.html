@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Lists and Tables</title>
+  <style>
+
+
+    body  {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          background-color: #fff;
+          color: #333;
+    }
+
+    header {
+          background-color: #f2f2f2;
+          text-align: center;
+          padding: 20px 0;
+    }
+
+    header h1 {
+           margin: 0;
+           font-size: 28px;
+    }
+
+    nav {
+          background-color: #333;
+          padding: 10px 0;
+    }
+
+    nav ul {
+          list-style-type: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          justify-content: center;
+    }
+
+    nav ul li {
+         margin: 0 15px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+         font-weight: bold;
+    }
+
+    main {
+        display: flex;
+        justify-content: space-around;
+        padding: 40px;
+    }
+
+    section.lists,
+    section.table {
+      width: 40%;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 8px;
+      border: 1px solid #333;
+    }
+
+    footer {
+      background-color: #f2f2f2;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML Lists and Tables</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lists">
+      <h2>Ordered List:</h2>
+      <ol>
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+      </ol>
+
+      <h2>Unordered List:</h2>
+      <ul>
+        <li>Bullet 1</li>
+        <li>Bullet 2</li>
+        <li>Bullet 3</li>
+      </ul>
+
+      <h2>Description List:</h2>
+      <dl>
+      <dt><strong>Term 1</strong></dt>
+      <dd>Definition</dd>
+      <dt><strong>Term 2</strong></dt>
+      <dd>Definition</dd>
+      </dl>
+    </section>
+
+    <section class="table">
+      <h2>Simple Table:</h2>
+      <table border="2">
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>City</th>
+          <th>Occupation</th>
+        </tr>
+        <tr>
+          <td>John</td>
+          <td>28</td>
+          <td>NY</td>
+          <td>Developer</td>
+        </tr>
+        <tr>
+          <td>Jane</td>
+          <td>34</td>
+          <td>London</td>
+          <td>Designer</td>
+        </tr>
+        <tr>
+          <td>Tom</td>
+          <td>22</td>
+          <td>Toronto</td>
+          <td>Student</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 Training Website</p>
+  </footer>
+</body>
+</html>
